@@ -1,0 +1,314 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at center, #24132d 0%, #0b0710 100%);
+  color: #fff;
+  font-family: "Georgia", serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Floating flirty, love & compliment popups spread across the screen */
+.floating-notes-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.5s ease;
+}
+
+.floating-notes-layer.hidden {
+  opacity: 0;
+}
+
+.love-popup {
+  position: fixed;
+  max-width: 220px;
+  padding: 10px 15px;
+  border-radius: 16px;
+  background: rgba(34, 16, 44, 0.8);
+  border: 1px solid rgba(255, 179, 198, 0.42);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 77, 109, 0.24);
+  backdrop-filter: blur(8px);
+  color: #ffe8f0;
+  font-size: 0.83rem;
+  font-style: italic;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.84);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.love-popup.visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.love-popup.fading {
+  opacity: 0;
+  transform: translate(-50%, -58%) scale(0.95);
+}
+
+.stage {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 24px 8vw;
+  pointer-events: none;
+}
+
+/* Side-by-side Invitation Card */
+.invitation-card {
+  pointer-events: auto;
+  width: min(92vw, 400px);
+  padding: 30px 24px;
+  border-radius: 24px;
+  background: rgba(24, 13, 33, 0.84);
+  border: 1px solid rgba(255, 194, 214, 0.38);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 77, 109, 0.22);
+  backdrop-filter: blur(14px);
+  text-align: center;
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.invitation-card.hidden {
+  opacity: 0;
+  transform: translateX(40px) scale(0.9);
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: #ffb3c6;
+  margin-bottom: 10px;
+}
+
+.invitation-card h1 {
+  font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+  font-weight: normal;
+  color: #fff0f5;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 14px rgba(255, 105, 150, 0.45);
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: #f8bbd0;
+  margin-bottom: 24px;
+}
+
+.choice-buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+}
+
+button {
+  font-family: inherit;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.25s ease, opacity 0.25s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.yes-btn {
+  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: bold;
+  box-shadow: 0 8px 22px rgba(255, 77, 109, 0.45);
+}
+
+.yes-btn:hover {
+  box-shadow: 0 12px 26px rgba(255, 77, 109, 0.6);
+}
+
+.no-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffe4ec;
+  border: 1px solid rgba(255, 182, 193, 0.35);
+  padding: 10px 20px;
+  font-size: 0.92rem;
+}
+
+.no-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.no-btn.vanished {
+  opacity: 0;
+  transform: scale(0);
+  pointer-events: none;
+  width: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  overflow: hidden;
+}
+
+/* Compact Post-"Yes" Confirmation Banner */
+.accepted-banner {
+  pointer-events: auto;
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  width: min(92vw, 430px);
+  padding: 12px 18px;
+  border-radius: 18px;
+  background: rgba(24, 13, 33, 0.72);
+  border: 1px solid rgba(255, 194, 214, 0.32);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  opacity: 1;
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.accepted-banner.hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-16px);
+  pointer-events: none;
+}
+
+.banner-eyebrow {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #ffb3c6;
+  margin-bottom: 3px;
+}
+
+.accepted-banner h2 {
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  font-weight: normal;
+  color: #fff0f5;
+  margin-bottom: 3px;
+}
+
+.accepted-banner p {
+  font-size: 0.82rem;
+  line-height: 1.38;
+  color: #f8bbd0;
+}
+
+.tease-note {
+  margin-top: 4px;
+  font-style: italic;
+  color: #ffd166 !important;
+  font-size: 0.78rem !important;
+}
+
+.banner-actions {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.admire-btn {
+  background: rgba(255, 117, 143, 0.22);
+  color: #ffe8f0;
+  border: 1px solid rgba(255, 194, 214, 0.45);
+  padding: 5px 14px;
+  font-size: 0.78rem;
+}
+
+.admire-btn:hover {
+  background: rgba(255, 117, 143, 0.38);
+}
+
+.reopen-pill {
+  pointer-events: auto;
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(24, 13, 33, 0.78);
+  color: #ffe8f0;
+  border: 1px solid rgba(255, 194, 214, 0.4);
+  backdrop-filter: blur(8px);
+  padding: 7px 16px;
+  font-size: 0.8rem;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+}
+
+.reopen-pill.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reopen-pill:hover {
+  background: rgba(255, 105, 150, 0.28);
+}
+
+/* Bottom Controls */
+.controls {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: rgba(20, 12, 28, 0.75);
+  border: 1px solid rgba(255, 182, 193, 0.25);
+  backdrop-filter: blur(10px);
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+
+.controls button {
+  background: rgba(255, 105, 150, 0.16);
+  color: #ffe4ec;
+  border: 1px solid rgba(255, 182, 193, 0.35);
+  padding: 6px 13px;
+  font-size: 0.8rem;
+}
+
+.controls button:hover {
+  background: rgba(255, 105, 150, 0.35);
+}
+
+.controls button.recording {
+  background: #e11d48;
+  border-color: #fda4af;
+  color: #fff;
+}
+
+@media (max-width: 820px) {
+  .stage {
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px 16px;
+  }
+}

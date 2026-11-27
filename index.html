@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flowers That Never Die — Do You Want to Go Out?</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="bouquetCanvas"></canvas>
+
+  <!-- Floating flirty & love notes that pop around the bouquet while admiring -->
+  <div id="floatingNotesLayer" class="floating-notes-layer hidden" aria-hidden="true"></div>
+
+  <main class="stage">
+    <!-- Side-by-side Invitation Card -->
+    <section id="invitationCard" class="invitation-card hidden" aria-live="polite">
+      <p class="eyebrow">Flowers That Never Die</p>
+      <h1>Do you want to go out?</h1>
+      <p id="promptText" class="subtitle">
+        Real flowers fade, so I brought ones that don't—and a simple question for you.
+      </p>
+
+      <div class="choice-buttons">
+        <button id="yesBtn" class="yes-btn">Yes ✨</button>
+        <button id="noBtn" class="no-btn">No</button>
+      </div>
+    </section>
+
+    <!-- Compact confirmation after clicking Yes (keeps flowers visible) -->
+    <section id="acceptedBanner" class="accepted-banner hidden" aria-live="polite">
+      <p class="banner-eyebrow">Doomsday &bull; 18th of December</p>
+      <h2 id="acceptedTitle">It's a date! 💖</h2>
+      <p id="acceptedMessage">
+        Flowers that never die leading up to Doomsday on the 18th of December.
+      </p>
+      <p id="teaseNote" class="tease-note"></p>
+      <div class="banner-actions">
+        <button id="admireBtn" class="admire-btn">Admire Flowers 🌸</button>
+      </div>
+    </section>
+
+    <!-- Small pill shown while in Admire mode so you can reopen the confirmation -->
+    <button id="showBannerBtn" class="reopen-pill hidden" title="Show confirmation">
+      View Invite &amp; Date 💌
+    </button>
+  </main>
+
+  <div class="controls">
+    <button id="replayBtn" title="Replay animation">Replay ↻</button>
+    <button id="fullscreenBtn" title="Toggle fullscreen">Fullscreen ⛶</button>
+    <button id="recordBtn" title="Record canvas video">Record ⏺</button>
+  </div>
+
+  <script src="bouquet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
